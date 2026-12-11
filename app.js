@@ -79,23 +79,30 @@
     { id: 'messing', name: 'Messing', hex: '#a8884e' },
   ];
   const NECK = { tie: 'Bindi', bow: 'Slaufa', none: 'Opið hálsmál' };
+  // Ljósmyndir: Unsplash (ókeypis samkvæmt Unsplash-leyfinu). Ef mynd hleðst ekki birtist teikning.
   const SUITS = [
     { id: 'midnaetti', name: 'Miðnætti', fabric: 'Dökkblá ull, Super 120s', price: 14900,
       desc: 'Dökkblá ull, þrengra snið og tveir hnappar. Gengur í brúðkaup, fermingar og vinnuviðburði.',
+      photo: '1636452147682-e624f9fc70c4', pos: '55% 0%', page: 'https://unsplash.com/photos/4L-ZdOiSONs',
       jacket: '#1f2b45', lapel: '#18223a', neck: 'tie', color: 'vinrautt', missing: [] },
-    { id: 'kol', name: 'Kol', fabric: 'Kolgrátt flannel', price: 12900,
-      desc: 'Kolgrátt flannel, þykkara og hlýrra en venjuleg ull. Fyrir veislur yfir vetrarmánuðina.',
-      jacket: '#3d3e40', lapel: '#333436', neck: 'tie', color: 'dokkblatt', missing: [56] },
+    { id: 'steinn', name: 'Steinn', fabric: 'Gráköflótt ull', price: 12900,
+      desc: 'Gráköflótt ull með tveimur hnöppum og þrengri buxum. Fyrir vinnuviðburði, útskriftir og veislur.',
+      photo: '1604822106141-d9dccd171fad', page: 'https://unsplash.com/photos/1mdpEQXnJ0A',
+      jacket: '#7d7f82', lapel: '#6f7174', neck: 'tie', color: 'dokkblatt', missing: [56] },
     { id: 'jokull', name: 'Jökull', fabric: 'Hör og ull', price: 11900,
-      desc: 'Ljós steingrá blanda af hör og ull sem andar vel í hlýju veðri. Fyrir sumarbrúðkaup og útskriftir.',
-      jacket: '#bdb5a3', lapel: '#aea691', neck: 'tie', color: 'floskugraent', missing: [46] },
+      desc: 'Rjómaljós blanda af hör og ull sem andar vel í hlýju veðri. Fyrir sumarbrúðkaup og útskriftir.',
+      photo: '1766104800514-409da295c71b', pos: '40% 30%', page: 'https://unsplash.com/photos/t7xDQNwwEXk',
+      jacket: '#d6cbb3', lapel: '#c9bea5', neck: 'tie', color: 'floskugraent', missing: [46] },
     { id: 'smoking', name: 'Smóking', fabric: 'Svört ull, satínkragi', price: 19900,
       desc: 'Svartur smóking með satínkraga. Fyrir galakvöld og árshátíðir.',
+      photo: '1539025828301-b314ca222fa9', page: 'https://unsplash.com/photos/tmbl2wyg6SY',
       jacket: '#161616', lapel: '#2b2b2b', satin: true, neck: 'bow', color: 'svart', missing: [] },
-    { id: 'mosi', name: 'Mosi', fabric: 'Dökkgrænt flauel', price: 16900,
-      desc: 'Dökkgrænn flauelsjakki. Fyrir jólaboð og kvöld þar sem þú mátt sjást.',
-      jacket: '#2c4a37', lapel: '#25402f', neck: 'bow', color: 'vinrautt', missing: [48, 54] },
+    { id: 'tobak', name: 'Tóbak', fabric: 'Brúnköflótt ull, með vesti', price: 16900,
+      desc: 'Brúnköflótt þriggja hluta jakkaföt með vesti. Fyrir haustbrúðkaup og kvöld þar sem þú mátt sjást.',
+      photo: '1712773663204-9dce38ddae57', page: 'https://unsplash.com/photos/WO0cn-xjX4k',
+      jacket: '#6b4e36', lapel: '#5e4430', neck: 'tie', color: 'messing', missing: [48, 54] },
   ];
+  const photoUrl = (s, w) => `https://images.unsplash.com/photo-${s.photo}?w=${w}&auto=format&q=72`;
 
   const kr = (n) => String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, '.') + ' kr.';
   const MANUDIR = ['janúar', 'febrúar', 'mars', 'apríl', 'maí', 'júní', 'júlí', 'ágúst', 'september', 'október', 'nóvember', 'desember'];
@@ -162,20 +169,54 @@
   const prevBtn = $('prevBtn'), nextBtn = $('nextBtn');
   const neckSeg = $('neckSeg'), swatches = $('swatches'), colorOpt = $('colorOpt');
 
-  /* Slá neðst */
+  /* Slá neðst: litlar ljósmyndir, teikning ef mynd hleðst ekki */
   rack.innerHTML = SUITS.map((s, i) => `
     <li><button class="rack__item" type="button" data-i="${i}" aria-label="${s.name}, ${kr(s.price)} á dag">
-      <span class="rack__suit">${suitSVG(s, s.neck, colorOf(s.color).hex, { label: false })}</span>
+      <span class="rack__hook" aria-hidden="true"></span>
+      <span class="rack__photo"><img src="${photoUrl(s, 320)}" alt="" loading="lazy" draggable="false" /></span>
       <span class="rack__name">${s.name}</span>
       <span class="rack__price">${kr(s.price)} / dag</span>
     </button></li>`).join('');
+  rack.querySelectorAll('.rack__photo img').forEach((img, i) => {
+    img.addEventListener('error', () => {
+      const s = SUITS[i];
+      img.parentElement.classList.add('is-drawing');
+      img.parentElement.innerHTML = suitSVG(s, s.neck, colorOf(s.color).hex, { hanger: false, label: false });
+    }, { once: true });
+  });
 
   swatches.innerHTML = COLORS.map((c) => `
     <button class="sw" type="button" role="radio" data-c="${c.id}" style="background:${c.hex}" aria-label="${c.name}"></button>`).join('');
 
+  // Forhlaða stóru myndunum svo skiptin verði strax
+  const failed = new Set();
+  SUITS.forEach((s) => { const i = new Image(); i.onerror = () => failed.add(s.id); i.src = photoUrl(s, 1000); });
+
+  function renderNeck() {
+    const s = SUITS[idx];
+    $('neckPreview').innerHTML = suitSVG(s, neck, colorOf(colorId).hex, { hanger: false, label: false })
+      .replace('viewBox="0 0 200 250"', 'viewBox="64 20 72 72"');
+    if (hang.classList.contains('is-drawing')) hang.innerHTML = suitSVG(s, neck, colorOf(colorId).hex);
+  }
+  function drawInstead(s) {
+    failed.add(s.id);
+    hang.classList.add('is-drawing');
+    hang.innerHTML = suitSVG(s, neck, colorOf(colorId).hex);
+  }
   function renderStage() {
     const s = SUITS[idx];
-    hang.innerHTML = suitSVG(s, neck, colorOf(colorId).hex);
+    $('credit').href = s.page;
+    if (failed.has(s.id)) { drawInstead(s); renderNeck(); return; }
+    const img = new Image();
+    img.className = 'hang__photo';
+    img.alt = `${s.name}, ${s.fabric.toLowerCase()}`;
+    img.draggable = false;
+    img.style.objectPosition = s.pos || '50% 20%';
+    img.addEventListener('error', () => { if (SUITS[idx] === s) { drawInstead(s); renderNeck(); } }, { once: true });
+    img.src = photoUrl(s, 1000);
+    hang.classList.remove('is-drawing');
+    hang.replaceChildren(img);
+    renderNeck();
   }
   function renderDetail() {
     const s = SUITS[idx];
@@ -197,7 +238,13 @@
   /* ---------- Hreyfing á slánni: X og snúningur sitt í hvoru lagi ---------- */
   const sx = new Spring(0);
   const sr = new Spring(0);
-  const applyHang = () => { hang.style.transform = `translateX(${sx.value}px) rotate(${sr.value}deg)`; };
+  // Ljósmynd hallar minna en teikning á herðatré, og er stækkuð aðeins svo hornin sjáist ekki
+  const applyHang = () => {
+    const drawing = hang.classList.contains('is-drawing');
+    hang.style.transform = drawing
+      ? `translateX(${sx.value}px) rotate(${sr.value}deg)`
+      : `translateX(${sx.value}px) rotate(${sr.value * 0.3}deg) scale(1.06)`;
+  };
   sx.onUpdate = applyHang;
   sr.onUpdate = applyHang;
   const sway = (kick) => { sr.velocity += kick; sr.to(0, { response: 1.1, damping: 0.3 }); };
@@ -241,17 +288,22 @@
     if (!b) return;
     touched = true;
     neck = b.dataset.neck;
-    renderStage(); renderDetail();
-    sway(18);
+    renderNeck(); renderDetail();
+    popNeck();
   });
   swatches.addEventListener('click', (e) => {
     const b = e.target.closest('.sw');
     if (!b) return;
     touched = true;
     colorId = b.dataset.c;
-    renderStage(); renderDetail();
-    sway(12);
+    renderNeck(); renderDetail();
+    popNeck();
   });
+
+  // Hálsbúnaðarsýnin skoppar aðeins þegar valið breytist (bendingin var smellur, svo smá yfirsveifla)
+  const np = new Spring(1);
+  np.onUpdate = (v) => { $('neckPreview').style.transform = `scale(${v})`; };
+  function popNeck() { np.velocity -= 4; np.to(1, { response: 0.45, damping: 0.55 }); if (hang.classList.contains('is-drawing')) sway(14); }
 
   /* Draga fötin til hliðar: 1:1, gúmmíband við enda, skriðþungi ákveður */
   let drag = null;
