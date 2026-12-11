@@ -4,28 +4,31 @@
   <meta charset="utf-8" />
   <script>document.documentElement.classList.remove('no-js')</script>
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Snið — Jakkafataleiga</title>
-  <meta name="description" content="Leigðu sérsniðin jakkaföt fyrir hvert tilefni. Afhent heim, hreinsun innifalin." />
+  <title>Jakkafataleigan</title>
+  <meta name="description" content="Fimm jakkaföt til leigu í Reykjavík, frá 11.900 kr. á dag. Við komum með þau heim og sækjum þau aftur." />
   <meta name="theme-color" content="#000000" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <a class="skip" href="#safnid">Fara beint í safnið</a>
+  <a class="skip" href="#jakkafot">Fara beint í jakkafötin</a>
 
   <header class="nav" id="nav">
     <div class="nav__inner">
-      <a class="brand" href="#" aria-label="Snið, forsíða">
-        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 3l5 9 5-9M12 12v9M4 6l3-3M20 6l-3-3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <span>Snið</span>
+      <a class="brand" href="#" aria-label="Jakkafataleigan, forsíða">
+        <svg class="brand__mark" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+          <path d="M13 6.5a3 3 0 1 1 3 3V13M16 13 4.6 21.4c-1.3 1-.6 2.6 1 2.6h20.8c1.6 0 2.3-1.6 1-2.6L16 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Jakkafataleigan</span>
       </a>
       <nav aria-label="Aðalvalmynd">
         <ul class="nav__links">
-          <li><a href="#safnid">Safnið</a></li>
-          <li><a href="#svona">Svona virkar það</a></li>
+          <li><a href="#jakkafot">Jakkaföt</a></li>
+          <li><a href="#leigan">Leigan</a></li>
           <li><a href="#spurningar">Spurningar</a></li>
         </ul>
       </nav>
-      <a class="btn btn--small" href="#safnid">Leigja</a>
+      <a class="btn btn--small" href="#jakkafot">Leigja</a>
     </div>
   </header>
 
@@ -33,12 +36,11 @@
     <main>
       <section class="hero" id="hero">
         <div class="hero__glow" aria-hidden="true"></div>
-        <p class="eyebrow reveal">Jakkafataleiga · Reykjavík</p>
-        <h1 class="display reveal">Klæðskerasniðið.<br /><span class="gradient">Án skuldbindingar.</span></h1>
-        <p class="lead reveal">Fimm handvalin jakkaföt, mátuð að þér og afhent heim að dyrum. Þú klæðist — við sjáum um rest.</p>
+        <h1 class="display reveal">Leigðu jakkaföt fyrir kvöldið.</h1>
+        <p class="lead reveal">Fimm jakkaföt í stærðum 46 til 56, frá 11.900 kr. á dag. Við komum með þau heim daginn fyrir tilefnið og sækjum þau eftir á.</p>
         <div class="hero__cta reveal">
-          <a class="btn" href="#safnid">Skoða safnið</a>
-          <a class="link" href="#svona">Svona virkar það <span aria-hidden="true">›</span></a>
+          <a class="btn" href="#jakkafot">Skoða jakkafötin</a>
+          <a class="link" href="#leigan">Hvernig leigan virkar <span aria-hidden="true">›</span></a>
         </div>
         <div class="hero__stage reveal" id="heroStage" aria-hidden="true">
           <div class="hero__suit" id="heroSuit"></div>
@@ -46,85 +48,83 @@
         </div>
       </section>
 
-      <section class="stats" aria-label="Í hnotskurn">
-        <div class="stat reveal"><strong>24 klst.</strong><span>Afhending á höfuðborgarsvæðinu</span></div>
-        <div class="stat reveal"><strong>0 kr.</strong><span>Hreinsun alltaf innifalin</span></div>
-        <div class="stat reveal"><strong>6</strong><span>Stærðir, 46 til 56</span></div>
-      </section>
-
-      <section class="section" id="safnid" aria-labelledby="safnid-title">
+      <section class="section" id="jakkafot" aria-labelledby="jakkafot-title">
         <header class="section__head">
-          <p class="eyebrow reveal">Safnið</p>
-          <h2 class="title reveal" id="safnid-title">Veldu þitt snið.</h2>
-          <p class="lead lead--small reveal">Ýttu á jakkaföt til að sjá nánar og bóka.</p>
+          <h2 class="title reveal" id="jakkafot-title">Jakkafötin</h2>
+          <p class="lead lead--small reveal">Veldu jakkaföt til að sjá lausar stærðir og verð fyrir dagana þína.</p>
         </header>
         <ul class="grid" id="grid"></ul>
       </section>
 
-      <section class="section" id="svona" aria-labelledby="svona-title">
+      <section class="section" id="leigan" aria-labelledby="leigan-title">
         <header class="section__head">
-          <p class="eyebrow reveal">Svona virkar það</p>
-          <h2 class="title reveal" id="svona-title">Þrjú skref. Engin fyrirhöfn.</h2>
+          <h2 class="title reveal" id="leigan-title">Svona virkar leigan</h2>
         </header>
         <ol class="steps">
           <li class="step reveal">
-            <span class="step__num">01</span>
-            <h3>Veldu</h3>
-            <p>Veldu jakkaföt, stærð og dagsetningar. Verðið sést strax, enginn falinn kostnaður.</p>
+            <span class="step__num">1</span>
+            <h3>Þú bókar</h3>
+            <p>Veldu jakkaföt, stærð og dagsetningar. Verðið reiknast um leið og þú velur dagana.</p>
           </li>
           <li class="step reveal">
-            <span class="step__num">02</span>
-            <h3>Klæðstu</h3>
-            <p>Við komum með fötin heim degi fyrir tilefnið, pressuð og tilbúin. Smá breytingar á staðnum ef þarf.</p>
+            <span class="step__num">2</span>
+            <h3>Við komum með fötin</h3>
+            <p>Fötin koma pressuð heim til þín daginn fyrir tilefnið, með hvítri skyrtu og bindi eða slaufu.</p>
           </li>
           <li class="step reveal">
-            <span class="step__num">03</span>
-            <h3>Skilaðu</h3>
-            <p>Settu fötin í pokann og við sækjum þau. Hreinsun er innifalin, alltaf.</p>
+            <span class="step__num">3</span>
+            <h3>Við sækjum þau</h3>
+            <p>Settu fötin aftur í pokann. Við sækjum hann og sjáum um hreinsunina.</p>
           </li>
         </ol>
       </section>
 
       <section class="section section--narrow" id="spurningar" aria-labelledby="spurningar-title">
         <header class="section__head">
-          <p class="eyebrow reveal">Spurningar</p>
-          <h2 class="title reveal" id="spurningar-title">Gott að vita.</h2>
+          <h2 class="title reveal" id="spurningar-title">Spurningar</h2>
         </header>
         <div class="faq">
           <details class="reveal">
             <summary>Hvað ef fötin passa ekki?</summary>
-            <p>Við skiptum um stærð án endurgjalds, svo lengi sem það er dagur í tilefnið.</p>
+            <p>Við skiptum um stærð án endurgjalds ef það er dagur í tilefnið.</p>
           </details>
           <details class="reveal">
-            <summary>Hvað gerist ef eitthvað skemmist?</summary>
-            <p>Smávægilegt slit og blettir eru innifalin í verðinu. Fyrir stærri skemmdir gildir hófleg sjálfsábyrgð.</p>
+            <summary>Hvað ef eitthvað skemmist?</summary>
+            <p>Smávægilegt slit og blettir eru innifalin í verðinu. Fyrir stærri skemmdir greiðir þú sjálfsábyrgð.</p>
           </details>
           <details class="reveal">
             <summary>Get ég afbókað?</summary>
-            <p>Já. Ókeypis afbókun allt að 48 klukkustundum fyrir afhendingu.</p>
+            <p>Já, án kostnaðar allt að 48 klukkustundum fyrir afhendingu.</p>
           </details>
           <details class="reveal">
-            <summary>Fylgir skyrta og bindi?</summary>
-            <p>Hvít skyrta og bindi eða slaufa fylgja öllum fötum. Skór eru ekki innifaldir.</p>
+            <summary>Fylgja skór?</summary>
+            <p>Nei. Skyrta og bindi eða slaufa fylgja öllum fötum, en ekki skór.</p>
+          </details>
+          <details class="reveal">
+            <summary>Hvert sendið þið?</summary>
+            <p>Á höfuðborgarsvæðið. Afhending og sókn eru innifalin í verðinu.</p>
           </details>
         </div>
       </section>
     </main>
 
     <footer class="footer">
-      <p>© 2026 Snið jakkafataleiga · Sýnishorn, engar raunverulegar bókanir</p>
+      <svg class="footer__mark" viewBox="0 0 32 32" width="20" height="20" aria-hidden="true">
+        <path d="M13 6.5a3 3 0 1 1 3 3V13M16 13 4.6 21.4c-1.3 1-.6 2.6 1 2.6h20.8c1.6 0 2.3-1.6 1-2.6L16 13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <p>© 2026 Jakkafataleigan. Þetta er sýnishorn og engar bókanir eru raunverulegar.</p>
     </footer>
   </div>
 
-  <!-- Bókunarblað (bottom sheet) -->
+  <!-- Bókunarblað -->
   <div class="scrim" id="scrim" hidden></div>
   <section class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle" hidden>
     <div class="sheet__grab" id="sheetGrab">
       <div class="grabber" aria-hidden="true"></div>
       <div class="sheet__top">
         <div>
-          <p class="eyebrow eyebrow--small" id="sheetFabric"></p>
           <h2 class="sheet__title" id="sheetTitle"></h2>
+          <p class="sheet__fabric" id="sheetFabric"></p>
         </div>
         <button class="icon-btn" id="sheetClose" aria-label="Loka">
           <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -153,16 +153,16 @@
             <input type="date" id="dateTo" required />
           </label>
         </div>
-        <p class="field__error" id="dateError" role="alert" hidden>Skiladagur þarf að vera eftir afhendingardegi.</p>
+        <p class="field__error" id="dateError" role="alert" hidden>Skiladagur þarf að vera á eftir afhendingardegi.</p>
 
         <div class="summary">
-          <div class="summary__row"><span id="sumDays">—</span><span id="sumBase">—</span></div>
-          <div class="summary__row"><span>Hreinsun og afhending</span><span>Innifalið</span></div>
-          <div class="summary__row summary__row--total"><span>Samtals</span><span id="sumTotal">—</span></div>
+          <div class="summary__row"><span id="sumDays">Leigutími</span><span id="sumBase">–</span></div>
+          <div class="summary__row"><span>Hreinsun, afhending og sókn</span><span>Innifalið</span></div>
+          <div class="summary__row summary__row--total"><span>Samtals</span><span id="sumTotal">–</span></div>
         </div>
 
-        <button class="btn btn--block" type="submit" id="bookBtn">Staðfesta bókun</button>
-        <p class="fine">Þetta er sýnishorn. Engin greiðsla er tekin og engin bókun send.</p>
+        <button class="btn btn--block" type="submit" id="bookBtn">Bóka</button>
+        <p class="fine">Sýnishorn. Engin greiðsla er tekin og engin bókun send.</p>
       </form>
     </div>
   </section>

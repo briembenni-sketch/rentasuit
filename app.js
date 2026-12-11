@@ -1,5 +1,5 @@
 /* ============================================================
-   Snið — jakkafataleiga
+   Jakkafataleigan
    Allt sem notandi getur gripið hreyfist með gormum (springs):
    byrjar frá núverandi gildi, erfir hraða og má grípa á miðri leið.
    ============================================================ */
@@ -89,31 +89,31 @@
   const SUITS = [
     {
       id: 'midnaetti', name: 'Miðnætti', fabric: 'Dökkblá ull · Super 120s', price: 14900,
-      desc: 'Klassísk dökkblá jakkaföt úr ítalskri ull. Þrengra snið, tveir hnappar. Passar við allt frá brúðkaupi til stjórnarfundar.',
+      desc: 'Dökkblá ull, þrengra snið og tveir hnappar. Gengur í brúðkaup, fermingar og vinnuviðburði.',
       jacket: '#1d2a4a', dark: '#111a30', lapel: '#16213b', shirt: '#f4f5f7', shirtShade: '#d9dce2', tie: '#7a1f2b', neck: 'tie',
-      glow: 'rgba(64, 110, 255, .28)', badge: 'Vinsælast', missing: [],
+      glow: 'rgba(64, 110, 255, .28)', missing: [],
     },
     {
       id: 'kol', name: 'Kol', fabric: 'Kolgrá ull · Flannel', price: 12900,
-      desc: 'Kolgrá flannel-jakkaföt með mjúkri áferð. Hlý og formleg, fullkomin fyrir vetrarviðburði.',
+      desc: 'Kolgrátt flannel, þykkara og hlýrra en venjuleg ull. Fyrir veislur yfir vetrarmánuðina.',
       jacket: '#3a3b3f', dark: '#232427', lapel: '#2e2f33', shirt: '#f4f5f7', shirtShade: '#d9dce2', tie: '#1f3b63', neck: 'tie',
       glow: 'rgba(170, 170, 190, .22)', missing: [56],
     },
     {
       id: 'jokull', name: 'Jökull', fabric: 'Ljósgrátt hör og ull', price: 11900,
-      desc: 'Létt og loftandi jakkaföt í jökulgráu. Fyrir sumarbrúðkaup, útskriftir og sólríka daga.',
+      desc: 'Ljósgrá blanda af hör og ull sem andar vel í hlýju veðri. Fyrir sumarbrúðkaup og útskriftir.',
       jacket: '#b9bec6', dark: '#8d939c', lapel: '#a7adb6', shirt: '#ffffff', shirtShade: '#e2e5ea', tie: '#3d5a80', neck: 'tie',
       glow: 'rgba(200, 220, 255, .22)', missing: [46],
     },
     {
       id: 'smoking', name: 'Smóking', fabric: 'Svört ull · Satínkragi', price: 19900,
-      desc: 'Hinn eini sanni smóking með satínkraga og slaufu. Fyrir galakvöld, árshátíðir og stærstu stundirnar.',
+      desc: 'Svartur smóking með satínkraga. Svört slaufa fylgir. Fyrir galakvöld og árshátíðir.',
       jacket: '#141416', dark: '#050506', lapel: '#2a2a2e', shirt: '#ffffff', shirtShade: '#e4e6ea', tie: '#0a0a0b', neck: 'bow', satin: true,
       glow: 'rgba(255, 255, 255, .14)', badge: 'Nýtt', missing: [],
     },
     {
       id: 'mosi', name: 'Mosi', fabric: 'Dökkgrænt flauel', price: 16900,
-      desc: 'Djúpgrænn flauelsjakki sem grípur ljósið. Fyrir þá sem vilja skera sig úr, með stæl.',
+      desc: 'Dökkgrænn flauelsjakki með svartri slaufu. Fyrir jólaboð og kvöld þar sem þú mátt sjást.',
       jacket: '#22402f', dark: '#13271c', lapel: '#1b3426', shirt: '#f4f5f7', shirtShade: '#d9dce2', tie: '#0f1a14', neck: 'bow',
       glow: 'rgba(60, 200, 120, .22)', missing: [48, 54],
     },
@@ -351,8 +351,8 @@
     dateTo.setAttribute('aria-invalid', String(!validDates));
 
     document.getElementById('sumDays').textContent = validDates ? `${dagar(days)} × ${kr(current.price)}` : 'Leigutími';
-    document.getElementById('sumBase').textContent = validDates ? kr(days * current.price) : '—';
-    document.getElementById('sumTotal').textContent = validDates ? kr(days * current.price) : '—';
+    document.getElementById('sumBase').textContent = validDates ? kr(days * current.price) : '–';
+    document.getElementById('sumTotal').textContent = validDates ? kr(days * current.price) : '–';
 
     if (!selectedSize) {
       bookBtn.disabled = true;
