@@ -1,7 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" role="img" aria-label="Jakkafataleigan">
-  <rect width="320" height="64" rx="14" fill="#000"/>
-  <g transform="translate(14 8) scale(1.5)">
-    <path d="M13 6.5a3 3 0 1 1 3 3V13M16 13 4.6 21.4c-1.3 1-.6 2.6 1 2.6h20.8c1.6 0 2.3-1.6 1-2.6L16 13" fill="none" stroke="#2997ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 56" role="img" aria-label="Jakkafataleigan">
+  <!-- J (krókurinn) og L (slán) í einni línu sem myndar herðatré; slánni er haldið áfram undir nafninu -->
+  <g fill="none" stroke="#1f3a2e" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 11a5 5 0 1 1 5 5v4L6 36h282"/>
+    <path d="M24 20 42 36"/>
   </g>
-  <text x="70" y="41" fill="#f5f5f7" font-family="-apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', system-ui, sans-serif" font-size="26" font-weight="650" letter-spacing="-0.6">Jakkafataleigan</text>
+  <g fill="#a8884e">
+    <circle cx="19" cy="11" r="2.4"/>
+    <circle cx="6" cy="36" r="2.6"/>
+    <circle cx="42" cy="36" r="2.6"/>
+    <circle cx="288" cy="36" r="2.6"/>
+  </g>
+  <text x="54" y="35" textLength="226" lengthAdjust="spacingAndGlyphs" fill="#1d211c"
+        font-family="'Cormorant Garamond', 'Cormorant', Garamond, Georgia, serif" font-size="21" font-weight="600" letter-spacing="3">JAKKAFATALEIGAN</text>
 </svg>
